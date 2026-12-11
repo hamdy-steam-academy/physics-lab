@@ -63,7 +63,7 @@
     resistors: {
       start: 'Change the supply voltage, then read the total voltage and the current.',
       mid: 'Record a few rows and watch V/I: it should stay the same as you change the voltage.',
-      done: 'Compare the mean of V/I with 15 + 25: they should agree, which is what series connection predicts.'
+      done: 'Compare the mean of V/I with 10 + 15: they should agree, which is what series connection predicts.'
     },
     lens: {
       start: 'Slide the screen back and forth until the image on it is as sharp as it can be.',
