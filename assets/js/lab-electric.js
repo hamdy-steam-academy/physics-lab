@@ -42,7 +42,8 @@
       var x = sx + i * (rw + gap);
       s += '<rect x="' + x + '" y="' + (y0 - 14) + '" width="' + rw + '" height="28" rx="9" fill="#efe6cf" stroke="#b9ac8d"/>';
       for (var bi = 0; bi < 4; bi++) {
-        s += '<rect x="' + (x + 8 + bi * 9) + '" y="' + (y0 - 14) + '" width="5" height="28" fill="' + bands[(bi + i) % 4] + '" opacity="0.85"/>';
+        var bc = r.bands ? r.bands[bi] : bands[(bi + i) % 4];
+        s += '<rect x="' + (x + 8 + bi * 9) + '" y="' + (y0 - 14) + '" width="5" height="28" fill="' + bc + '" opacity="0.85"/>';
       }
       s += '<rect x="' + x + '" y="' + (y0 - 14) + '" width="' + rw + '" height="28" rx="9" fill="none" stroke="#b9ac8d"/>';
       s += '<text x="' + (x + rw / 2) + '" y="' + (y0 + 27) + '" font-size="10.5" fill="#e3c66d" text-anchor="middle">' + r.label + '</text>';
@@ -204,7 +205,7 @@
   };
 
   /* ============================================================
-     Resistors in series — 15 + 25 = 40 ohm
+     Resistors in series — 10 + 15 = 25 ohm
      ============================================================ */
   LABS.resistors = {
     aim: 'Find the equivalent resistance of two resistors in series and compare it with their sum.',
@@ -215,13 +216,13 @@
       '<p>Notice that the current falls as the total resistance rises at the same voltage, which is what the table shows.</p>'+
       '<p class="arn">على التوالي التيار واحد، والمقاومة المكافئة = مجموع المقاومتين، والمتوسط V ÷ I لازم يساوي المجموع.</p>',
     quiz: [
-      { q: 'Two resistors, 15 Ω and 25 Ω, in series. What is the equivalent resistance?', a: ['40 Ω', '9.4 Ω', '10 Ω', '375 Ω'], c: 0, e: 'In series you add: R<sub>s</sub> = 15 + 25 = 40 &Omega;.' },
-      { q: '12 V across a pair whose total is 40 Ω. What is the current?', a: ['0.30 A', '3.33 A', '480 A', '0.03 A'], c: 0, e: 'I = V/R = 12 &divide; 40 = 0.30 A, the same current in both resistors.' },
-      { q: 'If the same two were in parallel instead, what would the equivalent resistance be?', a: ['9.4 Ω', '40 Ω', '20 Ω', '0.1 Ω'], c: 0, e: 'In parallel: 1/R = 1/15 + 1/25 = 0.1067, so R = 9.4 &Omega;, smaller than the smaller resistor.' },
+      { q: 'Two resistors, 10 Ω and 15 Ω, in series. What is the equivalent resistance?', a: ['25 Ω', '6 Ω', '5 Ω', '150 Ω'], c: 0, e: 'In series you add: R<sub>s</sub> = 10 + 15 = 25 &Omega;.' },
+      { q: '12 V across a pair whose total is 25 Ω. What is the current?', a: ['0.48 A', '2.08 A', '300 A', '0.80 A'], c: 0, e: 'I = V/R = 12 &divide; 25 = 0.48 A, the same current in both resistors.' },
+      { q: 'If the same two were in parallel instead, what would the equivalent resistance be?', a: ['6 Ω', '25 Ω', '12.5 Ω', '0.17 Ω'], c: 0, e: 'In parallel: 1/R = 1/10 + 1/15 = 0.1667, so R = 6 &Omega;, smaller than the smaller resistor.' },
       { q: 'In series, the voltage across the larger resistor is...', a: ['larger', 'smaller', 'the same', 'zero'], c: 0, e: 'V = IR and the current is the same, so the larger resistance carries the larger voltage.' }
     ],
     mount: function (host) {
-      var R1 = 15, R2 = 25, RS = R1 + R2;
+      var R1 = 10, R2 = 15, RS = R1 + R2;
       var SUP = [4, 12, 16, 20];
       var st = { sup: 4, rec: {} };
 
@@ -285,7 +286,8 @@
         var I = st.sup / RS;
         stage.innerHTML = circuit(w, {
           vsupply: st.sup,
-          res: [{ label: 'R₁', sub: R1 + ' Ω' }, { label: 'R₂', sub: R2 + ' Ω' }],
+          res: [{ label: 'R₁', sub: R1 + ' Ω', bands: ['#6b4a1f', '#1c1c1c', '#1c1c1c', '#c9a227'] },
+                { label: 'R₂', sub: R2 + ' Ω', bands: ['#6b4a1f', '#2f6b3a', '#1c1c1c', '#c9a227'] }],
           amp: U.f(I, 2) + ' A',
           volt: U.f(st.sup, 1) + ' V',
           needleA: Math.min(1, I / 1),
