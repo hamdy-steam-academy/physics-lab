@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dynamics &amp; Biomechanics — Interactive Study</title>
+<meta name="description" content="Interactive study site for Chapter 4 Dynamics and Chapter 5 Biomechanics: lessons, instant-feedback practice, mistake review and virtual labs.">
+<meta name="theme-color" content="#0b2136">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Physics · Chapters 4 &amp; 5</div>
+    <h1>Dynamics &amp; Biomechanics</h1>
+    <p>Newton's laws, forces in balance, and the mechanics of the human body — explained simply, practised with instant feedback, and explored in four virtual labs.</p>
+    <div class="chips">
+      <span class="chip">16 lessons</span>
+      <span class="chip">24 practice questions</span>
+      <span class="chip">4 interactive labs</span>
+      <span class="chip">Advanced level</span>
+      <span class="chip">English + Arabic notes</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap" id="tabs">
+    <button class="tab active" data-view="home">Home</button>
+    <button class="tab" data-view="lessons">Lessons</button>
+    <button class="tab" data-view="practice">Practice</button>
+    <button class="tab" data-view="labs">Labs</button>
+    <button class="tab" data-view="review">Review</button>
+    <button class="tab" data-view="advanced">Advanced</button>
+  </div>
+</nav>
+
+<main>
+  <!-- HOME -->
+  <section class="view active" id="view-home">
+    <div class="wrap">
+      <div class="grid g2" style="margin-bottom:16px">
+        <div class="card clickable" data-goto="lessons">
+          <div class="tag">Chapter 4</div>
+          <h3>Dynamics — Newton's laws of motion</h3>
+          <p class="small">Forces and resultants, mass and weight, the three laws, free-body diagrams, friction, lifts and connected objects.</p>
+          <p class="small" style="margin:0">10 lessons · 12 questions</p>
+        </div>
+        <div class="card clickable ch5" data-goto="lessons">
+          <div class="tag">Chapter 5</div>
+          <h3>Biomechanics — torque and balance</h3>
+          <p class="small">Torque, the two conditions of equilibrium, levers, and the forces inside your own arm.</p>
+          <p class="small" style="margin:0">7 lessons · 12 questions</p>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <h3>Your progress</h3>
+        <div class="readout" id="home-stats"></div>
+        <div class="btn-row">
+          <button class="btn" data-goto="practice">Start practising</button>
+          <button class="btn ghost" data-goto="labs">Open the labs</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>How this site works</h3>
+        <p class="small" style="margin-top:6px"><b>Read the idea.</b> Every lesson is a short English explanation, one formula, and one short Arabic note that says the same thing in plain words.</p>
+        <p class="small"><b>Practise it.</b> Each question is corrected the moment you answer, with the reason — not just the letter.</p>
+        <p class="small"><b>Fix the gaps.</b> Every wrong answer is saved in Review, so you can redo exactly the ones that cost you marks.</p>
+        <p class="small" style="margin:0"><b>See it move.</b> The four labs let you change the numbers and watch the physics answer back.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LESSONS -->
+  <section class="view" id="view-lessons">
+    <div class="wrap">
+      <div id="lesson-list"></div>
+      <div id="lesson-body"></div>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="view" id="view-practice">
+    <div class="wrap">
+      <div id="practice-body"></div>
+    </div>
+  </section>
+
+  <!-- LABS -->
+  <section class="view" id="view-labs">
+    <div class="wrap">
+      <h2 style="margin-bottom:4px">Virtual labs</h2>
+      <p class="small" style="margin-bottom:16px">Change a value and watch the physics answer back. Nothing here is a video — every number is calculated live.</p>
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="tag">Lab 1</div>
+        <h3>Two forces, one resultant</h3>
+        <p class="small">Set the size of two forces and the angle between them. See the resultant and its direction.</p>
+        <div class="lab-controls">
+          <div class="ctl"><label>Force F₁ <b><span id="l1-f1v">30</span> N</b></label><input id="l1-f1" type="range" min="0" max="100" value="30"></div>
+          <div class="ctl"><label>Force F₂ <b><span id="l1-f2v">40</span> N</b></label><input id="l1-f2" type="range" min="0" max="100" value="40"></div>
+          <div class="ctl"><label>Angle between them <b><span id="l1-av">90</span>°</b></label><input id="l1-a" type="range" min="0" max="180" value="90"></div>
+        </div>
+        <div id="l1-svg"></div>
+        <div class="readout">
+          <div><span>Resultant</span><b id="l1-r">50.0 N</b></div>
+          <div><span>Direction</span><b id="l1-d">53.1°</b></div>
+          <div><span>Type</span><b id="l1-t" style="font-size:15px">right angle</b></div>
+        </div>
+        <div class="ar">جرّب الزاوية ٠° و١٨٠° — هتشوف المحصلة بتكبر وتصغر.</div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="tag">Lab 2</div>
+        <h3>The torque wrench</h3>
+        <p class="small">Change the force, the distance from the pivot, and the angle. Watch the torque and the turning.</p>
+        <div class="lab-controls">
+          <div class="ctl"><label>Force <b><span id="l2-fv">60</span> N</b></label><input id="l2-f" type="range" min="10" max="200" value="60"></div>
+          <div class="ctl"><label>Distance r <b><span id="l2-rv">0.30</span> m</b></label><input id="l2-r" type="range" min="5" max="100" value="30"></div>
+          <div class="ctl"><label>Angle θ <b><span id="l2-av">90</span>°</b></label><input id="l2-a" type="range" min="0" max="180" value="90"></div>
+        </div>
+        <div id="l2-svg"></div>
+        <div class="readout">
+          <div><span>Torque</span><b id="l2-t">18.0 N·m</b></div>
+          <div><span>Perpendicular part</span><b id="l2-p">60.0 N</b></div>
+          <div><span>Lever arm</span><b id="l2-l">0.30 m</b></div>
+        </div>
+        <div class="ar">العزم = القوة × المسافة × جا الزاوية. خليك بالك: عند ٠° و١٨٠° العزم صفر.</div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="tag">Lab 3</div>
+        <h3>The forearm</h3>
+        <p class="small">How hard must the biceps pull to hold a load in the hand? The muscle attaches only 5 cm from the elbow.</p>
+        <div class="lab-controls">
+          <div class="ctl"><label>Load in the hand <b><span id="l3-lv">100</span> N</b></label><input id="l3-l" type="range" min="10" max="400" value="100" step="10"></div>
+          <div class="ctl"><label>Distance from the elbow <b><span id="l3-rv">0.35</span> m</b></label><input id="l3-r" type="range" min="10" max="45" value="35"></div>
+        </div>
+        <div id="l3-svg"></div>
+        <div class="readout">
+          <div><span>Load torque</span><b id="l3-lt">35 N·m</b></div>
+          <div><span>Muscle force</span><b id="l3-m">700 N</b></div>
+          <div><span>Joint force</span><b id="l3-j">600 N</b></div>
+          <div><span>Disadvantage</span><b id="l3-x">×7</b></div>
+        </div>
+        <div class="ar">قوة العضلة دايمًا أكبر بكتير من الحمل، لأن ذراعها قصير جدًا.</div>
+      </div>
+
+      <div class="card">
+        <div class="tag">Lab 4</div>
+        <h3>The balanced board</h3>
+        <p class="small">Two children on a board. Move them until the torques are equal and the board sits level.</p>
+        <div class="lab-controls">
+          <div class="ctl"><label>Left weight <b><span id="l4-w1v">200</span> N</b></label><input id="l4-w1" type="range" min="50" max="600" value="200" step="10"></div>
+          <div class="ctl"><label>Left distance <b><span id="l4-d1v">2.5</span> m</b></label><input id="l4-d1" type="range" min="1" max="50" value="25"></div>
+          <div class="ctl"><label>Right weight <b><span id="l4-w2v">400</span> N</b></label><input id="l4-w2" type="range" min="50" max="600" value="400" step="10"></div>
+          <div class="ctl"><label>Right distance <b><span id="l4-d2v">1.25</span> m</b></label><input id="l4-d2" type="range" min="1" max="50" value="125" step="5"></div>
+        </div>
+        <div id="l4-svg"></div>
+        <div class="readout">
+          <div><span>Left torque</span><b id="l4-t1">500 N·m</b></div>
+          <div><span>Right torque</span><b id="l4-t2">500 N·m</b></div>
+          <div><span>State</span><b id="l4-s" style="font-size:15px">balanced</b></div>
+        </div>
+        <div class="ar">لو العزمين اتساووا اللوحة بتتزن، مهما كانت الأوزان مختلفة.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section class="view" id="view-review">
+    <div class="wrap">
+      <h2 style="margin-bottom:4px">Mistake review</h2>
+      <p class="small" style="margin-bottom:16px">Every question you miss lands here with the reason. Clear them one by one, then try them again.</p>
+      <div id="review-body"></div>
+    </div>
+  </section>
+
+  <!-- ADVANCED -->
+  <section class="view" id="view-advanced">
+    <div class="wrap">
+      <h2 style="margin-bottom:4px">Advanced level</h2>
+      <p class="small" style="margin-bottom:16px">Exam-standard problems that put two ideas together. Try each one on paper before you open the solution.</p>
+      <div id="advanced-body"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="credit">Designed by Dr. Mohamed Hamdy</div>
+    <div class="small" style="margin-top:6px">Dynamics &amp; Biomechanics · Interactive study edition · Every value on this page is calculated live in your browser.</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
